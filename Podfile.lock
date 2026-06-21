@@ -1,0 +1,28 @@
+PODS:
+  - iProgressHUD (1.1.1)
+  - MobileVLCKit (3.6.0)
+  - SCLAlertView (0.8)
+  - SwiftyGif (5.4.5)
+
+DEPENDENCIES:
+  - iProgressHUD (~> 1.1.1)
+  - MobileVLCKit
+  - SCLAlertView
+  - SwiftyGif
+
+SPEC REPOS:
+  trunk:
+    - iProgressHUD
+    - MobileVLCKit
+    - SCLAlertView
+    - SwiftyGif
+
+SPEC CHECKSUMS:
+  iProgressHUD: caa742128253c97f2c2e1ec59e2bbe6cf689df6a
+  MobileVLCKit: 8fe98ae53b7464f32e4bdf527cc7d53053e4d3a5
+  SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
+  SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
+
+PODFILE CHECKSUM: 851e45a0d2a31c40a1880b038c816e717f8d6336
+
+COCOAPODS: 1.16.2

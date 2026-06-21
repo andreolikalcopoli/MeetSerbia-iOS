@@ -1,0 +1,65 @@
+/* 
+  Localizable.strings
+  mts Meet Serbia
+
+  Created by Nemanja Ducic on 30.9.24..
+  
+*/
+"deleteText" = " Delete ";
+"getCancel" = "Cancel";
+"loading" = "Loading ...";
+"loadingText" = "Loading ...";
+"deleteAccount" = "Delete Account!";
+"waypointsFilterTitle" = "Waypoints";
+"nextDestionationText" = "Next Stop: ";
+"finalDestText" = "Final Stop";
+"getPlaceholderText" = "Find Locality";
+"getKMText" = "Km";
+"skipText" = " Skip ";
+"getLogout" = "  Log out!";
+"getLogin" = "LOG IN!";
+"getRouteUpdated" = "Route successfully renamed!";
+"getSaveRouteAlert" = "Enter Route Name";
+"getRegister" = "Don't have an account? Register!";
+"wrongCredentials" = "Wrong Credentials";
+"register" = "REGISTER!";
+"resetPass" = "Change Password";
+"emailHint" = "Email";
+"passHint" = "Password";
+"nameHint" = "Full Name";
+"alreadyRegistered" = "Already registered? Log in!";
+"getSubcategoryPickText" = "Choose subcategories";
+"addNewMemoryText" = "ADD NEW MEMORY";
+"startNavigationText" = "Start Navigation";
+"getChooseLocalitiesNavigationText" = "Choose Localities for waypotins";
+"getRadiusText" = "Radius";
+"getSaveText" = "Save";
+"nextText" = "NEXT";
+"drawMyRoute" = "Draw Route";
+"aboutText" = "ABOUT US";
+"profileTutorialTitle" = "Languages";
+"profileTutorialDescription" = "Here you can select your language";
+"waypoints" = "Waypoints";
+"getShowLocalities" = "Show Localities!";
+"getAddToRoute" = "Add To Route";
+"getSaveRoute" = "Save Route";
+"getSaved" = "Route Saved";
+"getSaveFailed" = "Route not Saved";
+"getMyPath" = "Navigate";
+"accountControll" = "Account control";
+"account_Controll" = "Account \n control";
+"confirmDeleteAccount" = "Are you sure you want do delete you account?";
+"chooseOption" = "Choose Option:";
+"controll"  = " Control";
+"invalidEmail" = "Email doesnt exist in our database, please create account.";
+"warning" = "Warning!";
+"new_user" = "New User";
+"used_app" = "Already using the app";
+"email_already_exists" = "Email already exists.";
+"wrong_format" = "Wrong email format";
+"weak_password" = "Password is weak. Enter longer password.";
+"reg_success" = "Registration successfull.";
+"NSLocationWhenInUseUsageDescription" = "You need to grant location access to use the map";
+"NSCameraUsageDescription" = "we need access to your camera to be able to select images from your phone";
+"NSPhotoLibraryUsageDescription" = "we need access to your gallery to be able to select images from your phone";
+

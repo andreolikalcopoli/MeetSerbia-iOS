@@ -1,0 +1,10 @@
+/* 
+  InfoPlist.strings
+  mts Meet Serbia
+
+  Created by Nemanja Ducic on 21.10.24..
+  
+*/
+NSLocationWhenInUseUsageDescription = "Potrebno je da odobrite pristup lokaciji da biste mogli da koristite mapu";
+"NSCameraUsageDescription" = "Potreban nam je pristup vašoj kameri da biste mogli da izaberete slike iz svog telefona";
+"NSPhotoLibraryUsageDescription" = "potreban nam je pristup vašoj galereiji da biste mogli da izaberete slike iz svog telefona";

@@ -1,0 +1,64 @@
+/* 
+  Localizable.strings
+  mts Meet Serbia
+
+  Created by Nemanja Ducic on 30.9.24..
+  
+*/
+"deleteText" = " Избриши ";
+"getCancel" = "Одустани";
+"loading" = "Учитавање ...";
+"loadingText" = "Учитавање ...";
+"deleteAccount" = "Избриши налог!";
+"waypointsFilterTitle" = "Успутна стајалишта";
+"nextDestionationText" = "Следећа Станица: ";
+"finalDestText" = "Коначно Одредиште";
+"getPlaceholderText" = "Пронађи локалитет";
+"getKMText" = "Kм";
+"skipText" = "Прескочи";
+"getLogout" = "  Одјави се!";
+"getLogin" = "ПРИЈАВИ СЕ!";
+"getRouteUpdated" = "Успешно преименована рута!";
+"getSaveRouteAlert" = "Унесите Име Руте";
+"getRegister" = "Немате налог? Региструј се!";
+"wrongCredentials" = "Погрешни креденцијали";
+"register" = "РЕГИСТРУЈ СЕ!";
+"resetPass" = "Промените Лозинку";
+"emailHint" = "Електронска адреса";
+"passHint" = "Лозинка";
+"nameHint" = "Име и презиме";
+"alreadyRegistered" = "Већ сте регистровани? Пријави се!";
+"getSubcategoryPickText" = "Изабери подкатегорије";
+"addNewMemoryText" = "ДОДАЈ НОВУ УСПОМЕНУ";
+"startNavigationText" = "Започни навигацију";
+"getChooseLocalitiesNavigationText" = "Изабери локалитете за успутна стајалишта";
+"getRadiusText" = "Радијус";
+"getSaveText" = "Сачувај";
+"nextText" = "СЛЕДЕЋЕ";
+"drawMyRoute" = "Исцртај Руту";
+"aboutText" = "О НАМА";
+"profileTutorialTitle" = "Језици";
+"profileTutorialDescription" = "Овде можете одабрати језик";
+"waypoints" = "Стајалишта";
+"getShowLocalities" = "Локалитети";
+"getAddToRoute" = "Додај у руту";
+"getSaveRoute" = "Сачувај руту";
+"getSaved" = "Рута сачувана";
+"getSaveFailed" = "Рута није сачувана";
+"getMyPath" = "Навигирај";
+"confirmDeleteAccount" = "Да ли сте сигурни да желите да обришете своји налог?";
+"accountControll" = "Управљање налогом";
+"account_Controll" = "Управљање \n налогом";
+"chooseOption" = "Изаберите опцију:";
+"controll"  = " Управљање";
+"invalidEmail" = "Унета мејл адреса не постоји у нашој бази. Молим направите налог.";
+"warning" = "Упозорење!";
+"new_user" = "Novi korisnik";
+"used_app" = "Već koristim aplikaciju";
+"email_already_exists" = "Elektronska adresa je već registrovana.";
+"wrong_format" = "Nepravilan format elektronse adrese.";
+"weak_password" = "Loznika je preslaba.Unesite jaču lozinku.";
+"reg_success" = "Registracija uspešna.";
+"NSLocationWhenInUseUsageDescription" = "Потребно је да одобрите приступ локацији да бисте могли да користите мапу";
+"NSCameraUsageDescription" = "потребан нам је приступ вашој камери да бисте могли да изаберете слике из свог телефона";
+"NSPhotoLibraryUsageDescription" = "потребан нам је приступ вашој галереији да бисте могли да изаберете слике из свог телефона";

@@ -1,0 +1,26 @@
+Secrets.xcconfig
+
+# Secrets
+Secrets.xcconfig
+
+# Xcode user-specific files
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+
+# Build artifacts
+build/
+DerivedData/
+
+# macOS junk
+.DS_Store
+
+# SPM (if used)
+.swiftpm/
+
+# Fastlane (if used)
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+Pods/
