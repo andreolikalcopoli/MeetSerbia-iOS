@@ -24,6 +24,7 @@ final class LocalitiesMapController: UIViewController {
     private var isUpdatingAnnotations = false
     private var isAnnotationSelected = false
     private var didLoadMap = false
+    private var didCenterOnSerbia = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -76,8 +77,6 @@ final class LocalitiesMapController: UIViewController {
         pointAnnotationManager = mapView.annotations.makePointAnnotationManager()
         pointAnnotationManager?.delegate = self
 
-        setSerbiaBounds()
-
         mapView.mapboxMap.onNext(event: .mapLoaded) { [weak self] _ in
             guard let self else { return }
 
@@ -87,31 +86,46 @@ final class LocalitiesMapController: UIViewController {
         }
     }
 
-    private func setSerbiaBounds() {
-        let width = Constants.serbiaNorthEast.longitude - Constants.serbiaSouthWest.longitude
-        let height = Constants.serbiaNorthEast.latitude - Constants.serbiaSouthWest.latitude
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
 
-        let expansionWidth = width * 0.15
-        let expansionHeight = height * 0.15
+        // Deferred until the map has a real size — `camera(for:)` derives zoom
+        // from the view's bounds, which are still zero during setupMap().
+        guard !didCenterOnSerbia,
+              mapView != nil,
+              mapView.bounds.width > 0,
+              mapView.bounds.height > 0 else { return }
 
-        let expandedSouthWest = CLLocationCoordinate2D(
-            latitude: Constants.serbiaSouthWest.latitude - expansionHeight,
-            longitude: Constants.serbiaSouthWest.longitude - expansionWidth
+        didCenterOnSerbia = true
+        centerOnSerbia()
+    }
+
+    /// Points the camera at Serbia on first load without constraining it.
+    ///
+    /// This used to call `setCameraBounds`, which hard-locked panning and zoom to
+    /// Serbia + 15%. Setting only the initial camera keeps the same default view
+    /// while leaving the user free to pan and zoom out.
+    private func centerOnSerbia() {
+        let southWest = Constants.serbiaSouthWest
+        let northEast = Constants.serbiaNorthEast
+
+        let fitted = try? mapView.mapboxMap.camera(
+            for: [southWest, northEast],
+            camera: CameraOptions(),
+            coordinatesPadding: UIEdgeInsets(top: 24, left: 24, bottom: 24, right: 24),
+            maxZoom: nil,
+            offset: nil
         )
 
-        let expandedNorthEast = CLLocationCoordinate2D(
-            latitude: Constants.serbiaNorthEast.latitude + expansionHeight,
-            longitude: Constants.serbiaNorthEast.longitude + expansionWidth
+        let camera = fitted ?? CameraOptions(
+            center: CLLocationCoordinate2D(
+                latitude: (southWest.latitude + northEast.latitude) / 2,
+                longitude: (southWest.longitude + northEast.longitude) / 2
+            ),
+            zoom: 5.7
         )
 
-        let bounds = CoordinateBounds(
-            southwest: expandedSouthWest,
-            northeast: expandedNorthEast
-        )
-
-        try? mapView.mapboxMap.setCameraBounds(
-            with: CameraBoundsOptions(bounds: bounds)
-        )
+        mapView.mapboxMap.setCamera(to: camera)
     }
 
     private func localise() {

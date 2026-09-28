@@ -226,7 +226,7 @@ struct PopularRoutesSection: View {
             
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(routes) { route in
-                    let isRouteFavorite = savedRoutes.contains { $0.id == route.id }
+                    let isRouteFavorite = savedRoutes.contains { $0.predefinedId == route.id }
 
                     GeometryReader { geo in
                         RouteCard(

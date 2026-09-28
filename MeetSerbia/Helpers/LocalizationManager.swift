@@ -99,6 +99,7 @@ class LocalizationManager {
         "missing_password" : "Password is required.",
         "short_password" : "Password must be at least 6 characters.",
         "route_removed": "Route removed successfully!",
+        "location_removed": "Location removed successfully!",
         "error_removing_route": "Error removing route.",
         "error_geocoding": "Location invalid",
         "enterDestinationPlaceholder": "Unesite željenu destinaciju",
@@ -182,6 +183,36 @@ class LocalizationManager {
         "loginRequiredMessage" : "You need to sign in to add this route to your favorites.",
         "loginRequiredConfirm" : "Sign in",
         "loginRequiredCancel" : "Cancel",
+        
+        // Chat intro
+        "chatIntroTitle": "Hello! In order to provide the best service, please let me know how would you like to start?",
+        "chatIntroMapTitle": "I know exactly what I want",
+        "chatIntroMapDesc": "If you already know where you are going, the fastest way is to pick the points directly on the map and start right away.",
+        "chatIntroAiTitle": "Give me suggestions",
+        "chatIntroAiDesc": "Tell me what kind of day you are planning and I will suggest locations and build a route from them.",
+        "chatPlaceholderLocked": "Choose an option above to start",
+        "startRouteHint": "You can still edit the route in the next step",
+
+        // Auth screens (Figma 8 Login / 9 Register)
+        "login_title": "Welcome back",
+        "login_subtitle": "Sign in to keep exploring Serbia — your saved spots and trips are waiting.",
+        "login_password_hint": "Enter your password",
+        "login_forgot_password": "Forgot password?",
+        "login_sign_in": "Sign in",
+        "login_no_account": "Don't have an account?",
+        "login_sign_up": "Sign up",
+        "register_title": "Create account",
+        "register_subtitle": "Join Meet Serbia to save places, plan trips and get local tips.",
+        "register_name_hint": "Your full name",
+        "register_password_hint": "Create a password",
+        "register_confirm_password": "Confirm password",
+        "register_confirm_password_hint": "Repeat your password",
+        "passwords_mismatch": "Passwords do not match.",
+        "register_legal": "By creating an account, you agree to the %@ and %@.",
+        "register_terms": "Terms of Service",
+        "register_privacy": "Privacy Policy",
+        "register_cta": "Create account",
+        "register_have_account": "Already have an account?",
     ]
 
 
@@ -257,6 +288,7 @@ class LocalizationManager {
         "missing_password" : "Unesite lozinku.",
         "short_password" : "Lozinka mora imati najmanje 6 karaktera.",
         "route_removed": "Ruta uspešno obrisana",
+        "location_removed": "Lokalitet uspešno obrisan",
         "error_removing_route": "Greška pri brisanju rute.",
         "error_geocoding": "Lokacija nije validna",
         "enterDestinationPlaceholder": "Unesi destinaciju",
@@ -342,6 +374,36 @@ class LocalizationManager {
         "loginRequiredMessage" : "Da biste dodali rutu u omiljene, potrebno je da se prijavite na svoj nalog.",
         "loginRequiredConfirm" : "Prijavi se",
         "loginRequiredCancel" : "Otkaži",
+        
+        // Chat intro
+        "chatIntroTitle": "Zdravo! Da bih pružio što bolju uslugu, molim Vas da odaberete kako želite da počnemo.",
+        "chatIntroMapTitle": "Znam tačno šta želim",
+        "chatIntroMapDesc": "Ako već znaš gde ideš, najbrže je da tačke izabereš direktno na mapi i odmah kreneš.",
+        "chatIntroAiTitle": "Hoću predloge",
+        "chatIntroAiDesc": "Opiši mi kakav dan planiraš, a ja ću predložiti lokacije i od njih složiti rutu.",
+        "chatPlaceholderLocked": "Izaberi opciju iznad da počneš",
+        "startRouteHint": "Rutu možeš doraditi u sledećem koraku",
+
+        // Auth screens (Figma 8 Login / 9 Register)
+        "login_title": "Dobro došli nazad",
+        "login_subtitle": "Prijavite se i nastavite da istražujete Srbiju — sačuvana mesta i putovanja vas čekaju.",
+        "login_password_hint": "Unesite lozinku",
+        "login_forgot_password": "Zaboravili ste lozinku?",
+        "login_sign_in": "Prijavi se",
+        "login_no_account": "Nemate nalog?",
+        "login_sign_up": "Registruj se",
+        "register_title": "Kreiraj nalog",
+        "register_subtitle": "Pridružite se Meet Serbia da čuvate mesta, planirate putovanja i dobijate lokalne savete.",
+        "register_name_hint": "Vaše ime i prezime",
+        "register_password_hint": "Kreirajte lozinku",
+        "register_confirm_password": "Potvrdi lozinku",
+        "register_confirm_password_hint": "Ponovite lozinku",
+        "passwords_mismatch": "Lozinke se ne podudaraju.",
+        "register_legal": "Kreiranjem naloga prihvatate %@ i %@.",
+        "register_terms": "Uslove korišćenja",
+        "register_privacy": "Politiku privatnosti",
+        "register_cta": "Kreiraj nalog",
+        "register_have_account": "Već imate nalog?",
     ]
     
     let cyrilicDict: [String:String] = [
@@ -416,6 +478,7 @@ class LocalizationManager {
         "missing_password" : "Унесите лозинку.",
         "short_password" : "Лозинка мора имати најмање 6 карактера.",
         "route_removed": "Рута успешно обрисана",
+        "location_removed": "Локалитет успешно обрисан",
         "error_removing_route": "Грешка при брисању руте",
         "error_geocoding": "Локација није валидна",
         "enterDestinationPlaceholder": "Унесите жељену дестинацију",
@@ -501,5 +564,35 @@ class LocalizationManager {
         "loginRequiredMessage" : "Да бисте додали руту у омиљене, потребно је да се пријавите на свој налог.",
         "loginRequiredConfirm" : "Пријави се",
         "loginRequiredCancel" : "Откажи",
+        
+        // Chat intro
+        "chatIntroTitle": "Здраво! Да бих пружио што бољу услугу, молим Вас да одаберете како желите да почнемо.",
+        "chatIntroMapTitle": "Знам тачно шта желим",
+        "chatIntroMapDesc": "Ако већ знаш где идеш, најбрже је да тачке изабереш директно на мапи и одмах кренеш.",
+        "chatIntroAiTitle": "Хоћу предлоге",
+        "chatIntroAiDesc": "Опиши ми какав дан планираш, а ја ћу предложити локације и од њих сложити руту.",
+        "chatPlaceholderLocked": "Изабери опцију изнад да почнеш",
+        "startRouteHint": "Руту можеш дорадити у следећем кораку",
+
+        // Auth screens (Figma 8 Login / 9 Register)
+        "login_title": "Добро дошли назад",
+        "login_subtitle": "Пријавите се и наставите да истражујете Србију — сачувана места и путовања вас чекају.",
+        "login_password_hint": "Унесите лозинку",
+        "login_forgot_password": "Заборавили сте лозинку?",
+        "login_sign_in": "Пријави се",
+        "login_no_account": "Немате налог?",
+        "login_sign_up": "Региструј се",
+        "register_title": "Креирај налог",
+        "register_subtitle": "Придружите се Meet Serbia да чувате места, планирате путовања и добијате локалне савете.",
+        "register_name_hint": "Ваше име и презиме",
+        "register_password_hint": "Креирајте лозинку",
+        "register_confirm_password": "Потврди лозинку",
+        "register_confirm_password_hint": "Поновите лозинку",
+        "passwords_mismatch": "Лозинке се не подударају.",
+        "register_legal": "Креирањем налога прихватате %@ и %@.",
+        "register_terms": "Услове коришћења",
+        "register_privacy": "Политику приватности",
+        "register_cta": "Креирај налог",
+        "register_have_account": "Већ имате налог?",
     ]
 }

@@ -2,20 +2,19 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>NSAppTransportSecurity</key>
-    <dict>
-        <key>NSExceptionDomains</key>
-        <dict>
-            <key>ec2-35-159-39-38.eu-central-1.compute.amazonaws.com</key>
-            <dict>
-                <key>NSExceptionAllowsInsecureHTTPLoads</key>
-                <true/>
-                <key>NSExceptionMinimumTLSVersion</key>
-                <string>TLSv1.2</string>
-            </dict>
-        </dict>
-    </dict>
-
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>ec2-35-159-39-38.eu-central-1.compute.amazonaws.com</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSExceptionMinimumTLSVersion</key>
+				<string>TLSv1.2</string>
+			</dict>
+		</dict>
+	</dict>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>Serbian(Latin)</string>
@@ -27,7 +26,7 @@
 	<key>CFBundleIdentifier</key>
 	<string></string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Potrebno je da odobrite pristup lokaciji da biste mogli da koristite mapu</string>
+	<string>Meet Serbia koristi vašu lokaciju da centrira mapu na mestu gde se nalazite, prikaže lokalitete u vašoj blizini i vodi vas navigacijom dok pratite rutu, na primer od vaše trenutne pozicije do sledeće stanice na putovanju.</string>
 	<key>MBXAccessToken</key>
 	<string>pk.eyJ1IjoibWVldHNlcmJpYSIsImEiOiJjbGY4NHNqb3UxbzJsM3pudGV4eGxrdmw2In0.U7yh9XHMImXSU3CxkLRbDg</string>
 	<key>UIAppFonts</key>

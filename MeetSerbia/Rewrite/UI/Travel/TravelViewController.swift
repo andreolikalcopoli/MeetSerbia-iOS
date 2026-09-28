@@ -16,7 +16,6 @@ import MapboxNavigationUIKit
 import MapboxDirections
 import iProgressHUD
 import FirebaseStorage
-import SCLAlertView
 import Foundation
 
 class TravelViewController: UIViewController, UISearchBarDelegate, UITableViewDelegate, UITableViewDataSource, NavigationFilterTapped, GpsStatusListener, SelectedFiltersNavigationDelegate, AddPointAndReroute {
@@ -120,7 +119,6 @@ class TravelViewController: UIViewController, UISearchBarDelegate, UITableViewDe
 
     var navigationViewController: NavigationViewController?
 
-    var alertView: SCLAlertView!
     var overlayView: UIView!
     let label = UILabel()
     let imageView = UIImageView()
@@ -929,40 +927,12 @@ class TravelViewController: UIViewController, UISearchBarDelegate, UITableViewDe
     }
 
     private func showRegAlert() {
-        let appearance = SCLAlertView.SCLAppearance(
-            kTitleFont: UIFont(name: "HelveticaNeue", size: 20)!,
-            kTextFont: UIFont(name: "HelveticaNeue", size: 14)!,
-            kButtonFont: UIFont(name: "HelveticaNeue-Bold", size: 14)!,
-            showCloseButton: false,
-            showCircularIcon: false,
-            shouldAutoDismiss: true,
-            circleBackgroundColor: Constants.defaultColor
+        // Keeps this screen's own `toRegFromTravel` segue rather than the tab
+        // bar's, so the navigation path is unchanged.
+        AccountRequiredSheetPresenter.present(
+            onNewUser: { [weak self] in self?.reg() },
+            onExistingUser: { [weak self] in self?.log() }
         )
-
-        alertView = SCLAlertView(appearance: appearance)
-
-        alertView.addButton(
-            LocalizationManager.shared.localizeString(localizableString: "new_user"),
-            backgroundColor: Constants.greenColor,
-            target: self,
-            selector: #selector(self.log)
-        )
-
-        alertView.addButton(
-            LocalizationManager.shared.localizeString(localizableString: "used_app"),
-            backgroundColor: Constants.defaultColor,
-            target: self,
-            selector: #selector(self.reg)
-        )
-
-        alertView.showInfo(
-            LocalizationManager.shared.localizeString(localizableString: "option_unavailable"),
-            subTitle: LocalizationManager.shared.localizeString(localizableString: "to_countinue")
-        )
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-            self.alertView.hideView()
-        }
     }
 
     @IBAction func showLocalityClicked(_ sender: Any) {

@@ -151,77 +151,11 @@ struct NavigationHelper {
     }
 }
 
-import SCLAlertView
-
+/// Thin façade kept for existing call sites. The account-required prompt is now
+/// the `AccountRequiredSheet` bottom sheet (Figma 65:75); the two duplicated
+/// SCLAlertView copies that used to live here and in TabBarMainController are gone.
 struct AuthPromptPresenter {
     static func showLoginRequired() {
-        let appearance = SCLAlertView.SCLAppearance(
-            kTitleFont: UIFont(name: "HelveticaNeue", size: 20)!,
-            kTextFont: UIFont(name: "HelveticaNeue", size: 14)!,
-            kButtonFont: UIFont(name: "HelveticaNeue-Bold", size: 14)!,
-            showCloseButton: false,
-            showCircularIcon: false,
-            shouldAutoDismiss: true,
-            circleBackgroundColor: Constants.defaultColor
-        )
-
-        let alertView = SCLAlertView(appearance: appearance)
-
-        alertView.addButton(
-            LocalizationManager.shared.localizeString(localizableString: "new_user"),
-            backgroundColor: Constants.greenColor
-        ) {
-            navigateToAuth(isRegistration: true)
-        }
-
-        alertView.addButton(
-            LocalizationManager.shared.localizeString(localizableString: "used_app"),
-            backgroundColor: Constants.defaultColor
-        ) {
-            navigateToAuth(isRegistration: false)
-        }
-
-        alertView.showInfo(
-            LocalizationManager.shared.localizeString(localizableString: "option_unavailable"),
-            subTitle: LocalizationManager.shared.localizeString(localizableString: "to_countinue")
-        )
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-            alertView.hideView()
-        }
-    }
-
-    private static func navigateToAuth(isRegistration: Bool) {
-        guard let tabBarController = findTabBarController() else {
-            print("⚠️ [AuthPromptPresenter] Could not locate TabBarMainController")
-            return
-        }
-        tabBarController.triggerAuthNavigation(isRegistration: isRegistration)
-    }
-
-    private static func findTabBarController() -> TabBarMainController? {
-        guard let root = UIApplication.shared.connectedScenes
-            .compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController })
-            .first else { return nil }
-
-        return findTabBarController(in: root)
-    }
-
-    private static func findTabBarController(in vc: UIViewController) -> TabBarMainController? {
-        if let tabBar = vc as? TabBarMainController {
-            return tabBar
-        }
-        if let nav = vc as? UINavigationController {
-            for child in nav.viewControllers {
-                if let found = findTabBarController(in: child) { return found }
-            }
-        }
-        if let presented = vc.presentedViewController {
-            if let found = findTabBarController(in: presented) { return found }
-        }
-        for child in vc.children {
-            if let found = findTabBarController(in: child) { return found }
-        }
-        return nil
+        AccountRequiredSheetPresenter.present()
     }
 }

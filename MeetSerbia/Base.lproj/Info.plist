@@ -39,7 +39,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>MBXAccessToken</key>
-    <string>$(MAPBOX_SECRET_TOKEN)</string>
+	<string>pk.eyJ1IjoibWVldHNlcmJpYSIsImEiOiJjbGY4NHNqb3UxbzJsM3pudGV4eGxrdmw2In0.U7yh9XHMImXSU3CxkLRbDg</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>sf-pro-text-bold.ttf</string>
@@ -66,15 +66,16 @@
 		</dict>
 	</dict>
 	<key>UIBackgroundModes</key>
+	<!-- These must stay as the exact mode identifiers below. Human-readable
+	     justifications go in App Store Connect > App Review Information > Notes,
+	     never in this array.
+	     audio: required by the Mapbox Navigation SDK for spoken turn-by-turn
+	            guidance; the SDK asserts at launch if it is missing.
+	     remote-notification: Firebase Cloud Messaging pushes about saved routes
+	            and localities. -->
 	<array>
 		<string>audio</string>
-		<string>processing</string>
-		<string>fetch</string>
 		<string>remote-notification</string>
-	</array>
-	<key>BGTaskSchedulerPermittedIdentifiers</key>
-	<array>
-		<string>com.princippres.meetserbia.refresh</string>
 	</array>
 </dict>
 </plist>

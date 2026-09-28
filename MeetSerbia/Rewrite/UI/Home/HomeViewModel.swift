@@ -81,9 +81,9 @@ final class HomeViewModel: ObservableObject {
 
     func savedRoute(for route: MeetSerbiaRoute) -> SavedRoute? {
         let match = savedRoutes.first { savedRoute in
-            savedRoute.id == route.id
+            savedRoute.predefinedId == route.id
         }
-        
+
         return match
     }
 
@@ -95,29 +95,29 @@ final class HomeViewModel: ObservableObject {
         guard UserDefaultsManager.logedIn else {
             return
         }
-        
+
         if let savedRoute = savedRoute(for: route) {
             do {
                 try await NetworkService.shared.removeFavouriteRoute(routeId: savedRoute.id ?? "")
-                                
+
                 savedRoutes.removeAll { $0.id == savedRoute.id }
-                                
+
                 await getSavedRoutes()
             } catch {
                 // NO-OP
             }
         } else {
             let newSavedRoute = route.toSavedRoute()
-            
+
             do {
                 try await NetworkService.shared.saveRoute(route: newSavedRoute)
-                                
-                if !savedRoutes.contains(where: { $0.id == newSavedRoute.id }) {
+
+                if !savedRoutes.contains(where: { $0.predefinedId == newSavedRoute.predefinedId }) {
                     savedRoutes.append(newSavedRoute)
                 } else {
                     // NO-OP
                 }
-                                
+
                 await getSavedRoutes()
             } catch {
                 // NO-OP

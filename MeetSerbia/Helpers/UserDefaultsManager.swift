@@ -16,8 +16,6 @@ class UserDefaultsManager {
             userDef.set(newValue, forKey: "uid")
         }
     }
-    
-    
     static var language : String {
         get {
             return userDef.string(forKey: "Language") ?? ""
@@ -99,6 +97,19 @@ class UserDefaultsManager {
             print("File \(fileName) deleted.")
         } catch {
             print("Error deleting file \(fileName): \(error)")
+        }
+    }
+    
+    static func getBackendLanguage() -> String{
+        switch UserDefaultsManager.language {
+        case "sr-RS":
+            return "cir"
+        case "en":
+            return "eng"
+        case "sr-Latn":
+            return "lat"
+        default:
+            return "lat"
         }
     }
     

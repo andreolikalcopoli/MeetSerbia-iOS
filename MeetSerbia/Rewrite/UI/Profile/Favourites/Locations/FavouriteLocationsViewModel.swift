@@ -9,8 +9,8 @@ import SwiftUI
 
 @MainActor
 final class FavouriteLocationsViewModel: ObservableObject {
-    
     @Published var locations: [Locality]
+    @Published var toastMessage: String?
     
     private let networking = NetworkService.shared
     
@@ -28,6 +28,31 @@ final class FavouriteLocationsViewModel: ObservableObject {
             return location.nameCir
         default:
             return location.nameCir
+        }
+    }
+    
+    func deleteLocation(_ location: Locality) async {
+        let locationId = location.id
+
+        do {
+            try await networking.removeFavouriteLocation(locationId: locationId)
+
+            UserDefaultsManager.removeElement(locationId)
+
+            locations.removeAll { $0.id == locationId }
+
+            NotificationCenter.default.post(
+                name: .favouriteLocationsChanged,
+                object: locationId
+            )
+
+            toastMessage = LocalizationManager.shared.localizeString(
+                localizableString: "location_removed"
+            )
+        } catch {
+            toastMessage = LocalizationManager.shared.localizeString(
+                localizableString: "loading_error"
+            )
         }
     }
     

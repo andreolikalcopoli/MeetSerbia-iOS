@@ -6,11 +6,16 @@
 //
 import SwiftUI
 
+private enum ChatTutorialDefaults {
+    static let shownCountKey = "chatTutorialShownCount"
+    static let maxShowCount = 5
+}
+
 // MARK: - Screen
 
 struct ChatScreen: View {
     @StateObject private var viewModel = ChatViewModel()
-    @State private var showTutorial = !UserDefaults.standard.bool(forKey: "chatTutorialShown")
+    @State private var showTutorial = UserDefaults.standard.integer(forKey: ChatTutorialDefaults.shownCountKey) < ChatTutorialDefaults.maxShowCount
     @State private var languageRefreshId = UserDefaultsManager.language
 
     private var suggestions: [String] {
@@ -28,8 +33,8 @@ struct ChatScreen: View {
                 VStack(spacing: 18) {
                     header
                         .padding(.top, 24)
-                    
-                    if viewModel.chatItems.isEmpty {
+
+                    if viewModel.chatItems.isEmpty && !viewModel.showIntro {
                         avatar
                             .padding(.top, 10)
                         
@@ -39,23 +44,28 @@ struct ChatScreen: View {
                 }
                 .padding(.horizontal, 16)
                 .background(Color.white)
-                
+
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(spacing: 18) {
                             if viewModel.chatItems.isEmpty {
-                                suggestionsHeader
-                                    .padding(.top, 10)
-                                
-                                suggestionsList
-                                    .padding(.top, 2)
+                                if viewModel.showIntro {
+                                    introCard
+                                        .padding(.top, 10)
+                                } else {
+                                    suggestionsHeader
+                                        .padding(.top, 10)
+
+                                    suggestionsList
+                                        .padding(.top, 2)
+                                }
                             } else {
                                 VStack(spacing: 10) {
                                     ForEach(Array(viewModel.chatItems.enumerated()), id: \.element.id) { _, item in
                                         chatItemView(item)
                                             .id(item.id)
                                     }
-                                    
+
                                     if viewModel.isAwaitingResponse {
                                         TypingBubbleRow()
                                             .id("typing-indicator")
@@ -87,7 +97,7 @@ struct ChatScreen: View {
                         }
                     }
                 }
-                
+
                 chatInput
                     .padding(.horizontal, 16)
                     .padding(.top, 10)
@@ -100,7 +110,12 @@ struct ChatScreen: View {
                 navigateToTravel(with: route)
                 viewModel.routeToStart = nil
             }
-            
+            .onChange(of: viewModel.shouldOpenMapPicker) { shouldOpen in
+                guard shouldOpen else { return }
+                viewModel.shouldOpenMapPicker = false
+                openMapPicker()
+            }
+
             if showTutorial {
                 ChatTutorialOverlay(isShowing: $showTutorial)
                     .transition(.opacity)
@@ -111,7 +126,7 @@ struct ChatScreen: View {
             languageRefreshId = UserDefaultsManager.language
         }
     }
-    
+
     private func navigateToTravel(with route: MeetSerbiaRoute) {
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         guard let vc = storyboard.instantiateViewController(withIdentifier: "TravelVC") as? TravelViewController else {
@@ -124,9 +139,29 @@ struct ChatScreen: View {
             nav.pushViewController(vc, animated: true)
         }
     }
-    
+
+    private func openMapPicker() {
+        NavigationHelper.push(
+            FilteredMapView(
+                selectedCategories: [],
+                isAccessibilityEnabled: false,
+                onSelectLocality: { locality in
+                    NavigationHelper.push(
+                        storyboard: "Main",
+                        identifier: "locationDescVC",
+                        type: LocationDescriptionViewController.self
+                    ) { vc in
+                        vc.id = locality.id
+                        vc.long = locality.lon
+                        vc.lat = locality.lat
+                    }
+                }
+            )
+        )
+    }
+
     // MARK: - Chat Item
-    
+
     @ViewBuilder
     private func chatItemView(_ item: ChatItem) -> some View {
         switch item {
@@ -140,7 +175,7 @@ struct ChatScreen: View {
                         viewModel.sendCurrentLocationAsOrigin()
                     } : nil
                 )
-            
+
         case .summarization(let summary):
             SummarizationBubbleRow(
                 summary: summary,
@@ -170,7 +205,7 @@ struct ChatScreen: View {
                     .font(.system(size: 16))
                     .foregroundColor(.gray)
             }
-            
+
             Spacer()
 
             if !viewModel.chatItems.isEmpty {
@@ -187,29 +222,10 @@ struct ChatScreen: View {
                         )
                 }
             }
-
-//            Spacer()
-//
-//            Button {
-//                viewModel.summarize()
-//            } label: {
-//                HStack(spacing: 6) {
-//                    Image(systemName: "map.fill")
-//                    Text(LocalizationManager.shared.localizeString(localizableString: "generateRoute"))
-//                        .font(.system(size: 14, weight: .semibold))
-//                }
-//                .foregroundColor(.blue)
-//                .padding(.horizontal, 12)
-//                .padding(.vertical, 8)
-//                .background(
-//                    Capsule()
-//                        .fill(Color.blue.opacity(0.1))
-//                )
-//            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
-    
+
     private var avatar: some View {
         Image("new_logo")
             .resizable()
@@ -227,6 +243,75 @@ struct ChatScreen: View {
             .foregroundColor(.gray)
             .frame(maxWidth: .infinity)
     }
+
+    // MARK: - Intro
+
+    private var introCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(LocalizationManager.shared.localizeString(localizableString: "chatIntroTitle"))
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundColor(.black)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            introOption(
+                title: LocalizationManager.shared.localizeString(localizableString: "chatIntroMapTitle"),
+                description: LocalizationManager.shared.localizeString(localizableString: "chatIntroMapDesc"),
+                icon: "map.fill",
+                action: { viewModel.introPickOnMap() }
+            )
+
+            introOption(
+                title: LocalizationManager.shared.localizeString(localizableString: "chatIntroAiTitle"),
+                description: LocalizationManager.shared.localizeString(localizableString: "chatIntroAiDesc"),
+                icon: "sparkles",
+                action: { viewModel.introWantSuggestions() }
+            )
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func introOption(
+        title: String,
+        description: String,
+        icon: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: icon)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundColor(.blue)
+                    .frame(width: 28, height: 28)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.black)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    Text(description)
+                        .font(.system(size: 13))
+                        .foregroundColor(.gray)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(Color.gray.opacity(0.10))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(Color.gray.opacity(0.15), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Suggestions
 
     private var suggestionsHeader: some View {
         HStack(spacing: 10) {
@@ -266,8 +351,16 @@ struct ChatScreen: View {
     // MARK: - Input
 
     private var chatInput: some View {
-        HStack(spacing: 12) {
-            TextField(LocalizationManager.shared.localizeString(localizableString: "chatPlaceholder"), text: $viewModel.input)
+        let isLocked = viewModel.isAwaitingResponse || viewModel.showIntro
+        let isEmptyInput = viewModel.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+
+        return HStack(spacing: 12) {
+            TextField(
+                LocalizationManager.shared.localizeString(
+                    localizableString: viewModel.showIntro ? "chatPlaceholderLocked" : "chatPlaceholder"
+                ),
+                text: $viewModel.input
+            )
                 .textFieldStyle(.plain)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 14)
@@ -276,8 +369,8 @@ struct ChatScreen: View {
                         .fill(Color.gray.opacity(0.10))
                 )
                 .autocorrectionDisabled(true)
-                .disabled(viewModel.isAwaitingResponse)
-            
+                .disabled(isLocked)
+
             Button {
                 viewModel.sendMessage(text: viewModel.input)
             } label: {
@@ -288,8 +381,8 @@ struct ChatScreen: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(viewModel.isAwaitingResponse || viewModel.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            .opacity(viewModel.isAwaitingResponse || viewModel.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1)
+            .disabled(isLocked || isEmptyInput)
+            .opacity(isLocked || isEmptyInput ? 0.5 : 1)
         }
     }
 }
@@ -366,6 +459,7 @@ struct ChatBubbleRow: View {
         .padding(.vertical, 2)
     }
 }
+
 // MARK: - Typing Row
 
 struct TypingBubbleRow: View {
@@ -551,6 +645,15 @@ struct SummarizationBubbleRow: View {
 
     private var actionButtons: some View {
         VStack(spacing: 8) {
+            if summary.isComplete {
+                Text(LocalizationManager.shared.localizeString(localizableString: "startRouteHint"))
+                    .font(.system(size: 11))
+                    .foregroundColor(.gray)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+            }
+
             Button(action: onConfirm) {
                 HStack {
                     Spacer()
@@ -729,9 +832,13 @@ struct ChatTutorialOverlay: View {
         withAnimation(.easeOut(duration: 0.25)) {
             appear = false
         }
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            let currentCount = UserDefaults.standard.integer(forKey: ChatTutorialDefaults.shownCountKey)
+            let updatedCount = min(currentCount + 1, ChatTutorialDefaults.maxShowCount)
+
+            UserDefaults.standard.set(updatedCount, forKey: ChatTutorialDefaults.shownCountKey)
             isShowing = false
-            UserDefaults.standard.set(true, forKey: "chatTutorialShown")
         }
     }
 }

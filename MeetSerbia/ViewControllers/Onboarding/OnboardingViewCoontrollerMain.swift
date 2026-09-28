@@ -11,19 +11,19 @@ import UIKit
 protocol PageViewDelegate: AnyObject {
     func updatePageViewController()
 }
-class OnboardingViewControllerMain :UIViewController{
-    
-    
+class OnboardingViewControllerMain: UIViewController{
     weak var nDelegate: PageViewDelegate?
-
 
     @IBOutlet weak var container: UIView!
 
     @IBOutlet weak var buttonNext: UIButton!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         buttonNext.setCustomFont(title: LocalizationManager.shared.localizeString(localizableString:"nextText"), for: .normal)
         container.translatesAutoresizingMaskIntoConstraints = false
+        
         NSLayoutConstraint.activate([
             container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: view.bounds.width * 0.08),
             container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -view.bounds.width * 0.08),
@@ -35,9 +35,7 @@ class OnboardingViewControllerMain :UIViewController{
     }
     
     @IBAction func buttonClicked(_ sender: Any) {
-       nDelegate?.updatePageViewController()
+        nDelegate?.updatePageViewController()
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: "nameOfNotification"), object: nil)
-
     }
-
 }

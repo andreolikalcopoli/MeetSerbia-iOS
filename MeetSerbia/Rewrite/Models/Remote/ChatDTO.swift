@@ -13,6 +13,7 @@ struct ChatMessageDTO: Decodable, Encodable {
     let previousSuggestedLocations: [SuggestedLocationDTO]
     let userLat: Double?
     let userLon: Double?
+    let language: String
 }
 
 struct ChatHistoryDTO: Decodable, Encodable {
@@ -32,12 +33,17 @@ struct ChatSummarizationDTO: Decodable, Encodable {
     let suggestedLocations: [SuggestedLocationDTO]
     let userLat: Double?
     let userLon: Double?
+    let language: String
 }
 
 struct ChatSummarizationResponseDTO: Decodable, Encodable {
     let reply: String
     let origin: String
+    let originLat: Double?
+    let originLon: Double?
     let destination: String
+    let destinationLat: Double?
+    let destinationLon: Double?
     let waypoints: [SuggestedRouteWaypointDTO]
 }
 

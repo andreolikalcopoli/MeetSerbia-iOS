@@ -1,12 +1,22 @@
 import UIKit
-import Firebase
-import FirebaseAuth
-import FirebaseDatabase
-import SCLAlertView
+import SwiftUI
 
-class RegisterViewController: UIViewController, UITextFieldDelegate {
+/// Storyboard shell for the auth flow.
+///
+/// The screen itself is now SwiftUI (`LoginScreen` / `RegisterScreen`); this
+/// controller only hosts it. It stays a storyboard scene because three existing
+/// segues still land here and set `regFlag`:
+///   - `backToReg` from TabBarMainController
+///   - `toRegFromTravel` from TravelViewController
+///   - `next` from PickerViewController
+///
+/// The legacy Interface Builder subviews are discarded at runtime. The outlets
+/// and `@IBAction`s below are intentionally kept: the storyboard scene still
+/// references them, and removing them would crash on load. They can go once the
+/// `reg` scene is cleaned up in Interface Builder.
+class RegisterViewController: UIViewController {
 
-    // MARK: - Outlets
+    // MARK: - Legacy storyboard connections (unused, kept for IB compatibility)
     @IBOutlet weak var nameTextField: UITextField!
     @IBOutlet weak var emailTextField: UITextField!
     @IBOutlet weak var passwordTextField: UITextField!
@@ -20,20 +30,25 @@ class RegisterViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet var registerView: UIView!
 
     // MARK: - Properties
-    private var isSecure = true
-    private var isRegisterMode = false
-    private let authService = AuthService.shared
-    private let networking = NetworkService.shared
-    private let localizationManager = LocalizationManager.shared
-    private var loadingView: UIView?
-    
+
+    /// Set by the incoming segue: `true` opens Register, `false` opens Login.
     var regFlag: Bool? = false
 
+    private let localizationManager = LocalizationManager.shared
+    private var hostedScreen: UIViewController?
+
     // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        configureUI()
-        setupNotifications()
+
+        self.modalPresentationStyle = .fullScreen
+        self.hidesBottomBarWhenPushed = true
+        view.backgroundColor = .white
+
+        discardLegacyViews()
+        setupNavigation()
+        showAuthScreen(isRegistration: regFlag == true)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -42,285 +57,84 @@ class RegisterViewController: UIViewController, UITextFieldDelegate {
     }
 
     deinit {
-        NotificationCenter.default.removeObserver(self)
         AppUtility.lockOrientation(.all, andRotateTo: .portrait)
     }
 
-    // MARK: - UI Setup
-    private func configureUI() {
-        self.modalPresentationStyle = .fullScreen
-        passwordTextField.isSecureTextEntry = true
-        googleButton.isHidden = true
-        fbButton.isHidden = true
-        self.hidesBottomBarWhenPushed = true
+    // MARK: - Setup
 
-        setupPlaceholders()
-        setupTextFieldIcons()
-        setupGestureRecognizers()
-        setupNavigation()
-        updateModeUI()
-    }
-
-    private func setupPlaceholders() {
-        passwordTextField.placeholder = localizationManager.localizeString(localizableString: "passHint")
-        nameTextField.placeholder = localizationManager.localizeString(localizableString: "nameHint")
-        emailTextField.placeholder = localizationManager.localizeString(localizableString: "emailHint")
-        
-        passwordTextField.delegate = self
-        nameTextField.delegate = self
-        emailTextField.delegate = self
-    }
-
-    private func setupTextFieldIcons() {
-        nameTextField.setRightIcon(imageName: "checkmark")
-        emailTextField.setRightIcon(imageName: "checkmark")
-        passwordTextField.setRightIcon(imageName: "eye")
-        passwordTextField.rightView?.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(togglePasswordVisibility)))
-    }
-
-    private func setupGestureRecognizers() {
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
-        registerView.addGestureRecognizer(tapGesture)
-        logoImage.addGestureRecognizer(tapGesture)
-        logoImage.layer.cornerRadius = 8
-        logoImage.isUserInteractionEnabled = true
+    /// The storyboard scene still carries the old form; drop it so only the
+    /// hosted SwiftUI screen is visible.
+    private func discardLegacyViews() {
+        view.subviews.forEach { $0.removeFromSuperview() }
     }
 
     private func setupNavigation() {
-        let backButton = UIBarButtonItem(title: localizationManager.localizeString(localizableString: "bck"), style: .plain, target: self, action: #selector(backButtonTapped))
+        let backButton = UIBarButtonItem(
+            title: localizationManager.localizeString(localizableString: "bck"),
+            style: .plain,
+            target: self,
+            action: #selector(backButtonTapped)
+        )
         navigationItem.leftBarButtonItem = backButton
     }
 
-    private func updateModeUI() {
-        isRegisterMode = regFlag == true
-        nameTextField.isHidden = !isRegisterMode
-        let titleKey = isRegisterMode ? "register" : "getLogin"
-        buttonMainClicked.setCustomFont(title: localizationManager.localizeString(localizableString: titleKey), for: .normal)
-        
-        resetPassLabel.isHidden = isRegisterMode
-        resetPassLabel.setTitle(localizationManager.localizeString(localizableString: "resetPass"), for: .normal)
+    // MARK: - Hosting
 
-        if isRegisterMode {
-            buttonMainClicked.configuration?.baseBackgroundColor = UIColor(red: 0, green: 192/255.0, blue: 64/255.0, alpha: 1.0)
+    private func showAuthScreen(isRegistration: Bool) {
+        let screen: AnyView = isRegistration
+            ? AnyView(RegisterScreen(onSignIn: { [weak self] in
+                self?.showAuthScreen(isRegistration: false)
+            }))
+            : AnyView(LoginScreen(
+                onForgotPassword: { [weak self] in self?.openPasswordReset() },
+                onSignUp: { [weak self] in self?.showAuthScreen(isRegistration: true) }
+            ))
+
+        replaceHostedScreen(with: UIHostingController(rootView: screen))
+    }
+
+    private func replaceHostedScreen(with controller: UIViewController) {
+        if let existing = hostedScreen {
+            existing.willMove(toParent: nil)
+            existing.view.removeFromSuperview()
+            existing.removeFromParent()
         }
+
+        addChild(controller)
+        controller.view.translatesAutoresizingMaskIntoConstraints = false
+        controller.view.backgroundColor = .white
+        view.addSubview(controller.view)
+
+        NSLayoutConstraint.activate([
+            controller.view.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            controller.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            controller.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            controller.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+        ])
+
+        controller.didMove(toParent: self)
+        hostedScreen = controller
     }
 
-    private func setupNotifications() {
-        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow(_:)), name: UIResponder.keyboardWillShowNotification, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
-    }
+    // MARK: - Navigation
 
-    // MARK: - Actions
-    @IBAction func buttonClicked(_ sender: UIButton) {
-        dismissKeyboard()
-        guard let email = emailTextField.text,
-              let password = passwordTextField.text,
-              let name = nameTextField.text else { return }
-
-        showLoading()
-
-        if isRegisterMode {
-            let validation = validateRegistrationData()
-            guard validation.isValid else {
-                hideLoading()
-                showToast(message: validation.errorMessage ?? localizationManager.localizeString(localizableString: "enter_valid_data"))
-                return
-            }
-            tryRegister(email: email, password: password, name: name)
-        } else {
-            tryLogin(email: email, password: password)
-        }
-    }
-
-    @IBAction func resetPassTapped(_ sender: UIButton) {
+    private func openPasswordReset() {
         performSegue(withIdentifier: "toReset", sender: nil)
     }
 
-    @objc func togglePasswordVisibility() {
-        isSecure.toggle()
-        passwordTextField.isSecureTextEntry = isSecure
-        let image = isSecure ? "eye" : "eyeslash"
-        passwordTextField.setRightIcon(imageName: image, imageSize: CGSize(width: 30, height: 20))
-    }
-
-    @objc func dismissKeyboard() {
-        view.endEditing(true)
-    }
-
-    @objc func backButtonTapped() {
-        self.dismiss(animated: true)
-    }
-
-    // MARK: - Keyboard Adjustment
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        textField.resignFirstResponder()
-        return true
-    }
-
-    @objc private func keyboardWillShow(_ notification: Notification) {
-        guard ((notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue) != nil else { return }
-        
-        UIView.animate(withDuration: 0.3) {
-            switch UIScreen.main.bounds.height {
-            case ..<668:
-                self.topCons.constant = -180
-            case ..<737:
-                self.topCons.constant = -150
-            case ..<897:
-                self.topCons.constant = -80
-            default:
-                self.topCons.constant = -60
-            }
-            self.view.layoutIfNeeded()
-        }
-    }
-
-    @objc private func keyboardWillHide(_ notification: Notification) {
-        UIView.animate(withDuration: 0.3) {
-            self.topCons.constant = 80
-        }
-    }
-
-    // MARK: - Registration & Login
-    private func validateRegistrationData() -> (isValid: Bool, errorMessage: String?) {
-        if nameTextField.text?.isEmpty ?? true {
-            return (false, localizationManager.localizeString(localizableString: "missing_name"))
-        }
-
-        if emailTextField.text?.isEmpty ?? true {
-            return (false, localizationManager.localizeString(localizableString: "missing_email"))
-        }
-
-        if passwordTextField.text?.isEmpty ?? true {
-            return (false, localizationManager.localizeString(localizableString: "missing_password"))
-        }
-
-        if let password = passwordTextField.text, password.count < 6 {
-            return (false, localizationManager.localizeString(localizableString: "short_password"))
-        }
-
-        return (true, nil)
-    }
-
-    private func tryRegister(email: String, password: String, name: String) {
-        authService.registerUser(email: email, password: password, name: name) { [weak self] result in
-            guard let self = self else { return }
-            self.hideLoading()
-            switch result {
-            case .success(let user):
-                self.handleSuccessfulRegister(user: user, password: password)
-            case .failure(let error):
-                self.handleAuthError(error)
-            }
-        }
-    }
-
-    private func tryLogin(email: String, password: String) {
-        authService.loginUser(email: email, password: password) { [weak self] result in
-            guard let self = self else { return }
-            self.hideLoading()
-            switch result {
-            case .success(let tokens):
-                self.handleSuccessfulLogin(authTokens: tokens)
-            case .failure(let error):
-                self.handleAuthError(error)
-            }
-        }
-    }
-
-    private func handleSuccessfulRegister(user: UserModel, password: String) {
-        tryLogin(email: user.email, password: password)
-    }
-
-    private func handleSuccessfulLogin(authTokens: AuthTokens) {
-        LocalManager.shared.getAllLocations { locations in
-            UserDefaultsManager.token = authTokens.token
-            UserDefaultsManager.logedIn = true
-            UserDefaultsManager.userID = authTokens.token.idFromJWT() ?? ""
-            UserDefaultsManager.setCachedLocations(locations)
-            
-            DispatchQueue.main.async {
-                guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                      let window = windowScene.windows.first else { return }
-                
-                let storyboard = UIStoryboard(name: "Main", bundle: nil)
-                let mainVC = storyboard.instantiateViewController(withIdentifier: "tab")
-                window.rootViewController = mainVC
-                window.makeKeyAndVisible()
-            }
-        }
-    }
-
-    private func handleAuthError(_ error: AuthError) {
-        DispatchQueue.main.async {
-            let message = self.localizationManager.localizeString(localizableString: error.localizedKey)
-            self.showToast(message: message)
-            
-            if case .emailAlreadyExists = error {
-                self.showRegAlert(isLogin: false, errorMsg: message)
-            }
-        }
-    }
-
-    private func showRegAlert(isLogin: Bool, errorMsg: String) {
-        let appearance = SCLAlertView.SCLAppearance(
-            kTitleFont: UIFont(name: "HelveticaNeue", size: 20)!,
-            kTextFont: UIFont(name: "HelveticaNeue", size: 14)!,
-            kButtonFont: UIFont(name: "HelveticaNeue-Bold", size: 14)!,
-            showCloseButton: false,
-            circleBackgroundColor: Constants.defaultColor
-        )
-
-        let alertView = SCLAlertView(appearance: appearance)
-
-        if isLogin {
-            alertView.addButton(localizationManager.localizeString(localizableString: "getLogin"),
-                                backgroundColor: Constants.defaultColor,
-                                target: self, selector: #selector(log))
+    @objc private func backButtonTapped() {
+        if let navigationController, navigationController.viewControllers.count > 1 {
+            navigationController.popViewController(animated: true)
         } else {
-            alertView.addButton(localizationManager.localizeString(localizableString: "register"),
-                                backgroundColor: Constants.defaultColor,
-                                target: self, selector: #selector(reg))
-        }
-
-        alertView.showInfo(localizationManager.localizeString(localizableString: "warning"), subTitle: errorMsg)
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-            alertView.hideView()
+            dismiss(animated: true)
         }
     }
 
-    @objc func reg() {
-        isRegisterMode = true
-        updateModeUI()
-    }
+    // MARK: - Legacy storyboard actions (no-ops, kept for IB compatibility)
 
-    @objc func log() {
-        isRegisterMode = false
-        updateModeUI()
-    }
+    @IBAction func buttonClicked(_ sender: UIButton) {}
 
-    // MARK: - Loading View
-    private func showLoading() {
-        guard loadingView == nil else { return }
-
-        let overlay = UIView(frame: view.bounds)
-        overlay.backgroundColor = UIColor(white: 0, alpha: 0.4)
-
-        let indicator = UIActivityIndicatorView(style: .large)
-        indicator.center = overlay.center
-        indicator.startAnimating()
-
-        overlay.addSubview(indicator)
-        view.addSubview(overlay)
-
-        loadingView = overlay
-    }
-
-    private func hideLoading() {
-        DispatchQueue.main.async {
-            self.loadingView?.removeFromSuperview()
-            self.loadingView = nil
-        }
+    @IBAction func resetPassTapped(_ sender: UIButton) {
+        openPasswordReset()
     }
 }

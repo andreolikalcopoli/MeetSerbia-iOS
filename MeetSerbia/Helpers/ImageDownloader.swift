@@ -9,8 +9,6 @@ import Foundation
 import UIKit
 import FirebaseStorage
 
-
-
 class ImageDownloader {
     private let storageRef = Storage.storage().reference()
     private let fileManager = FileManager.default

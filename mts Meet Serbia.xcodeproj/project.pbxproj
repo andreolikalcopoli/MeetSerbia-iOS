@@ -15,7 +15,6 @@
 		1206279A2D96AC7E008DCF6C /* AuthRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 120627992D96AC7A008DCF6C /* AuthRequest.swift */; };
 		1206279C2D96ACBB008DCF6C /* AuthTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1206279B2D96ACB9008DCF6C /* AuthTokens.swift */; };
 		1212364C2C087BE3008FD487 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1293715C29C0645200F7BF0F /* GoogleService-Info.plist */; };
-		121C72532C5301C100F47101 /* Slide4ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121C72522C5301C100F47101 /* Slide4ViewController.swift */; };
 		122184312B88C17E00518D91 /* TabBarMainController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122184302B88C17E00518D91 /* TabBarMainController.swift */; };
 		122274E62BC1DD490085B688 /* UserDefaultsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122274E52BC1DD490085B688 /* UserDefaultsManager.swift */; };
 		122274EA2BC1E51D0085B688 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122274E92BC1E51D0085B688 /* Utils.swift */; };
@@ -45,10 +44,7 @@
 		1267B4BE29BA0D3600154428 /* MemmoryTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1267B4BC29BA0D3600154428 /* MemmoryTableViewCell.xib */; };
 		1267B4C129BA104A00154428 /* MemmoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267B4C029BA104A00154428 /* MemmoriesViewController.swift */; };
 		1267B4C629BA1A6600154428 /* LocationDescriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267B4C529BA1A6600154428 /* LocationDescriptionViewController.swift */; };
-		1267B4CA29BA997400154428 /* MyPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267B4C929BA997400154428 /* MyPageViewController.swift */; };
 		1267B4CC29BA9CCB00154428 /* Slide1ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267B4CB29BA9CCB00154428 /* Slide1ViewController.swift */; };
-		1267B4D029BAA27800154428 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267B4CF29BAA27800154428 /* RootViewController.swift */; };
-		1267B4D429BAA4BA00154428 /* Slide3ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267B4D329BAA4BA00154428 /* Slide3ViewController.swift */; };
 		1267B4D629BAAB2600154428 /* OnboardingViewCoontrollerMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267B4D529BAAB2600154428 /* OnboardingViewCoontrollerMain.swift */; };
 		126B46F82BC94A01004FE297 /* FiraSans-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 126B46B42BC94A00004FE297 /* FiraSans-Thin.ttf */; };
 		126B46FC2BC94A01004FE297 /* FiraSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 126B46B82BC94A00004FE297 /* FiraSans-BoldItalic.ttf */; };
@@ -170,6 +166,11 @@
 		23EF4D902F4A491600E3D012 /* NavigationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23EF4D8F2F4A491300E3D012 /* NavigationHelper.swift */; };
 		4386291AAD595B10D3178AFE /* Pods_mts_Meet_Serbia_mts_Meet_SerbiaUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E2821482128F8BE9BC362B89 /* Pods_mts_Meet_Serbia_mts_Meet_SerbiaUITests.framework */; };
 		EF83C6783AF3880DE8BC664C /* Pods_mts_Meet_Serbia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C42305E90D03BAB28A93395 /* Pods_mts_Meet_Serbia.framework */; };
+		FEEDA0010000000000000006 /* AuthDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDA0010000000000000001 /* AuthDesign.swift */; };
+		FEEDA0010000000000000007 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDA0010000000000000002 /* AuthViewModel.swift */; };
+		FEEDA0010000000000000008 /* LoginScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDA0010000000000000003 /* LoginScreen.swift */; };
+		FEEDA0010000000000000009 /* RegisterScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDA0010000000000000004 /* RegisterScreen.swift */; };
+		FEEDA001000000000000000A /* AccountRequiredSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDA0010000000000000005 /* AccountRequiredSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -196,7 +197,6 @@
 		120627932D8AF1E8008DCF6C /* CustomDialogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomDialogView.swift; sourceTree = "<group>"; };
 		120627992D96AC7A008DCF6C /* AuthRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRequest.swift; sourceTree = "<group>"; };
 		1206279B2D96ACB9008DCF6C /* AuthTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthTokens.swift; sourceTree = "<group>"; };
-		121C72522C5301C100F47101 /* Slide4ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slide4ViewController.swift; sourceTree = "<group>"; };
 		122184302B88C17E00518D91 /* TabBarMainController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarMainController.swift; sourceTree = "<group>"; };
 		122274E52BC1DD490085B688 /* UserDefaultsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsManager.swift; sourceTree = "<group>"; };
 		122274E92BC1E51D0085B688 /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
@@ -232,10 +232,7 @@
 		1267B4BC29BA0D3600154428 /* MemmoryTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MemmoryTableViewCell.xib; sourceTree = "<group>"; };
 		1267B4C029BA104A00154428 /* MemmoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemmoriesViewController.swift; sourceTree = "<group>"; };
 		1267B4C529BA1A6600154428 /* LocationDescriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDescriptionViewController.swift; sourceTree = "<group>"; };
-		1267B4C929BA997400154428 /* MyPageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPageViewController.swift; sourceTree = "<group>"; };
 		1267B4CB29BA9CCB00154428 /* Slide1ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slide1ViewController.swift; sourceTree = "<group>"; };
-		1267B4CF29BAA27800154428 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
-		1267B4D329BAA4BA00154428 /* Slide3ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slide3ViewController.swift; sourceTree = "<group>"; };
 		1267B4D529BAAB2600154428 /* OnboardingViewCoontrollerMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewCoontrollerMain.swift; sourceTree = "<group>"; };
 		126B46A92BC94A00004FE297 /* SIL Open Font License.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "SIL Open Font License.txt"; sourceTree = "<group>"; };
 		126B46AA2BC94A00004FE297 /* D-DINCondensed-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "D-DINCondensed-Bold.otf"; sourceTree = "<group>"; };
@@ -405,6 +402,11 @@
 		E1C64BE53BA6D5CC3857C960 /* Pods-mts Meet Serbia-mts Meet SerbiaUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mts Meet Serbia-mts Meet SerbiaUITests.debug.xcconfig"; path = "Target Support Files/Pods-mts Meet Serbia-mts Meet SerbiaUITests/Pods-mts Meet Serbia-mts Meet SerbiaUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		E2821482128F8BE9BC362B89 /* Pods_mts_Meet_Serbia_mts_Meet_SerbiaUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_mts_Meet_Serbia_mts_Meet_SerbiaUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F94731E733AD3DF4406ADB57 /* Pods-mts Meet Serbia.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mts Meet Serbia.release.xcconfig"; path = "Target Support Files/Pods-mts Meet Serbia/Pods-mts Meet Serbia.release.xcconfig"; sourceTree = "<group>"; };
+		FEEDA0010000000000000001 /* AuthDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthDesign.swift; sourceTree = "<group>"; };
+		FEEDA0010000000000000002 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		FEEDA0010000000000000003 /* LoginScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginScreen.swift; sourceTree = "<group>"; };
+		FEEDA0010000000000000004 /* RegisterScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterScreen.swift; sourceTree = "<group>"; };
+		FEEDA0010000000000000005 /* AccountRequiredSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountRequiredSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -747,12 +749,8 @@
 		12CA91BC29B5C9C6007A322B /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
-				1267B4C929BA997400154428 /* MyPageViewController.swift */,
 				1267B4CB29BA9CCB00154428 /* Slide1ViewController.swift */,
-				1267B4CF29BAA27800154428 /* RootViewController.swift */,
-				1267B4D329BAA4BA00154428 /* Slide3ViewController.swift */,
 				1267B4D529BAAB2600154428 /* OnboardingViewCoontrollerMain.swift */,
-				121C72522C5301C100F47101 /* Slide4ViewController.swift */,
 				12B091962C526B2C00754C79 /* VideoPlayerViewController.swift */,
 			);
 			path = Onboarding;
@@ -837,6 +835,7 @@
 				2321C1CF2DDDBAC600068E5E /* Profile */,
 				2321C1CC2DDDB99E00068E5E /* Onboarding */,
 				2321C1AB2DDD13BE00068E5E /* Register */,
+				FEEDA001000000000000000B /* Auth */,
 				122184302B88C17E00518D91 /* TabBarMainController.swift */,
 			);
 			path = UI;
@@ -1014,6 +1013,18 @@
 				2374A29B9B8A8712CFAE0E11 /* Pods-mts Meet SerbiaTests.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		FEEDA001000000000000000B /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				FEEDA0010000000000000001 /* AuthDesign.swift */,
+				FEEDA0010000000000000002 /* AuthViewModel.swift */,
+				FEEDA0010000000000000003 /* LoginScreen.swift */,
+				FEEDA0010000000000000004 /* RegisterScreen.swift */,
+				FEEDA0010000000000000005 /* AccountRequiredSheet.swift */,
+			);
+			path = Auth;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1381,7 +1392,6 @@
 				2321C1B62DDD197D00068E5E /* UserModel.swift in Sources */,
 				12D6C63D2D3A4F9600F52046 /* NetworkingManager.swift in Sources */,
 				1206279A2D96AC7E008DCF6C /* AuthRequest.swift in Sources */,
-				1267B4D029BAA27800154428 /* RootViewController.swift in Sources */,
 				122C8DC729CDD82D00FE0FA2 /* TableViewCell.swift in Sources */,
 				23A8EFCE2FD7428800433B79 /* FavouriteLocationsScreen.swift in Sources */,
 				12DCE44729F68D42006FCD29 /* Constants.swift in Sources */,
@@ -1395,13 +1405,16 @@
 				126523E529BEA68800875A87 /* AddNewMemmoryViewController.swift in Sources */,
 				231ECE742F5AE2CE005DFEBB /* MeetSerbiaRoute.swift in Sources */,
 				2321C1BA2DDD1A9B00068E5E /* RoutePoint.swift in Sources */,
-				1267B4D429BAA4BA00154428 /* Slide3ViewController.swift in Sources */,
 				1267B4D629BAAB2600154428 /* OnboardingViewCoontrollerMain.swift in Sources */,
 				123797B22CC7B064005E0675 /* PickerViewController.swift in Sources */,
 				122C8DC229CD9A4800FE0FA2 /* DataModel.swift in Sources */,
 				2321C1CE2DDDBA4900068E5E /* ProfileRepository.swift in Sources */,
 				23DD0F242F3CADB5002C6098 /* ChatScreen.swift in Sources */,
-				1267B4CA29BA997400154428 /* MyPageViewController.swift in Sources */,
+				FEEDA0010000000000000006 /* AuthDesign.swift in Sources */,
+				FEEDA0010000000000000007 /* AuthViewModel.swift in Sources */,
+				FEEDA0010000000000000008 /* LoginScreen.swift in Sources */,
+				FEEDA0010000000000000009 /* RegisterScreen.swift in Sources */,
+				FEEDA001000000000000000A /* AccountRequiredSheet.swift in Sources */,
 				122274EA2BC1E51D0085B688 /* Utils.swift in Sources */,
 				2321C1AE2DDD142700068E5E /* UITextField.swift in Sources */,
 				122274E62BC1DD490085B688 /* UserDefaultsManager.swift in Sources */,
@@ -1418,7 +1431,6 @@
 				2321C1C32DDDA65C00068E5E /* ImageUploadResponse.swift in Sources */,
 				126BF7B92DA01F54005DA0C9 /* ShowWPViewController.swift in Sources */,
 				23DD0F0E2F3C77D8002C6098 /* HomeScreen.swift in Sources */,
-				121C72532C5301C100F47101 /* Slide4ViewController.swift in Sources */,
 				23CC4E6D2FB1FE8E00DFAA35 /* FilteredMapView.swift in Sources */,
 				23A8EFC72FD73E9500433B79 /* FavouriteRoutesScreen.swift in Sources */,
 				12043E972C6A192A00E3A82B /* ImageDownloader.swift in Sources */,
@@ -1642,10 +1654,8 @@
 				DEVELOPMENT_TEAM = 4HK4P5XKSC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MeetSerbia/Base.lproj/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = NSCameraUsageDescription;
-				INFOPLIST_KEY_NSLocationUsageDescription = NSLocationWhenInUseUsageDescription;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Application needs to access your location so we can navigate you propertly";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "потребан нам је приступ вашој галереији да бисте могли да изаберете слике из свог телефона";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Meet Serbia uses your location to centre the map on where you are, to show localities near you, and to provide turn-by-turn directions while you follow a route, for example guiding you from your current position to the next stop on your trip.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Meet Serbia uses your photo library so you can choose an image to set as your profile picture and attach photos to the travel memories you save, for example adding a photo you took at a monastery to that memory.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -1657,7 +1667,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.3;
+				MARKETING_VERSION = 1.3.9;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.princippres.meetserbia;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1681,10 +1691,8 @@
 				DEVELOPMENT_TEAM = 4HK4P5XKSC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MeetSerbia/Base.lproj/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = NSCameraUsageDescription;
-				INFOPLIST_KEY_NSLocationUsageDescription = NSLocationWhenInUseUsageDescription;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Application needs to access your location so we can navigate you propertly";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "потребан нам је приступ вашој галереији да бисте могли да изаберете слике из свог телефона";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Meet Serbia uses your location to centre the map on where you are, to show localities near you, and to provide turn-by-turn directions while you follow a route, for example guiding you from your current position to the next stop on your trip.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Meet Serbia uses your photo library so you can choose an image to set as your profile picture and attach photos to the travel memories you save, for example adding a photo you took at a monastery to that memory.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -1696,7 +1704,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.3;
+				MARKETING_VERSION = 1.3.9;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.princippres.meetserbia;
 				PRODUCT_NAME = "$(TARGET_NAME)";

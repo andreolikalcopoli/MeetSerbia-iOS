@@ -16,6 +16,9 @@ class Constants {
     static let  DEFAULT_IMAGE = "images/locations/holder_image/image.png"
     static let defaultColor = UIColor(red: 21.0 / 255.0, green: 56.0 / 255.0, blue: 160.0 / 255.0, alpha:1.0)
     static let greenColor = UIColor(red: 75.0 / 255.0, green: 174.0 / 255.0, blue: 79.0 / 255.0, alpha:1.0)
+    /// New brand blue (#4E85EB). UIKit twin of `AuthTheme.brandBlue`; matches the
+    /// Android app's @color/lightBlue.
+    static let brandBlue = UIColor(red: 78.0 / 255.0, green: 133.0 / 255.0, blue: 235.0 / 255.0, alpha: 1.0)
     static let MAP_STYLE = "mapbox://styles/meetserbia/clx2zlxb3005m01qqdv5j57zo"
      static let FAV_LOCATION_ARRAY_KEY = "savedStringsArray"
 

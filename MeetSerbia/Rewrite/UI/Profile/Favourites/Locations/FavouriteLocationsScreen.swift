@@ -68,23 +68,40 @@ struct FavouriteLocationsScreen: View {
     }
     
     private var locationList: some View {
-        ScrollView {
-            LazyVStack(spacing: 14) {
-                ForEach(viewModel.locations, id: \.id) { location in
-                    Button {
-                        viewModel.openLocation(location)
-                    } label: {
-                        FavouriteLocationRow(
-                            location: location,
-                            title: viewModel.localizedName(for: location)
-                        )
-                    }
-                    .buttonStyle(.plain)
+        List {
+            ForEach(viewModel.locations, id: \.id) { location in
+                Button {
+                    viewModel.openLocation(location)
+                } label: {
+                    FavouriteLocationRow(
+                        location: location,
+                        title: viewModel.localizedName(for: location)
+                    )
                 }
+                .buttonStyle(.plain)
+                .swipeActions {
+                    Button(role: .destructive) {
+                        Task {
+                            await viewModel.deleteLocation(location)
+                        }
+                    } label: {
+                        Text(LocalizationManager.shared.localizeString(localizableString: "deleteText"))
+                    }
+                }
+                .listRowSeparator(.hidden)
+                .listRowInsets(
+                    EdgeInsets(
+                        top: 7,
+                        leading: 20,
+                        bottom: 7,
+                        trailing: 20
+                    )
+                )
+                .listRowBackground(Color.clear)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 20)
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
     }
     
     private var emptyState: some View {

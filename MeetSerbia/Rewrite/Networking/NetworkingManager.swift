@@ -276,8 +276,13 @@ final class NetworkService {
     
     // MARK: - Predefined Routes
     
-    func getPredefinedRoutes() async throws -> [MeetSerbiaRoute] {
-        try await fetch(endpoint: "/predefined-routes")
+    func getPredefinedRoutes(
+        pageNumber: Int = 1,
+        pageSize: Int = 1000
+    ) async throws -> [MeetSerbiaRoute] {
+        try await fetch(
+            endpoint: "/predefined-routes?pageNumber=\(pageNumber)&pageSize=\(pageSize)"
+        )
     }
     
     // MARK: - Chat

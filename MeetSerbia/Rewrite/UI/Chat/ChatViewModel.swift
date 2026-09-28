@@ -16,20 +16,39 @@ final class ChatViewModel: ObservableObject {
     @Published var isGeneratingRoute = false
     @Published var routeToStart: MeetSerbiaRoute?
 
+    /// Intro step shown before the conversation starts.
+    /// While true, the chat input is locked and the user must pick a flow.
+    @Published var showIntro = true
+    @Published var shouldOpenMapPicker = false
+
     /// Once summarization happens, this holds the condensed context.
     /// All future conversation history starts from this point.
     private var activeSummary: SummarizationMessage?
 
     private let repository = ChatRepository.shared
     private let gpsStatusChecker = GpsStatusChecker()
-    
+
     func startMonitoring() {
         gpsStatusChecker.startMonitoring()
     }
 
+    // MARK: - Intro
+
+    func introPickOnMap() {
+        shouldOpenMapPicker = true
+    }
+
+    func introWantSuggestions() {
+        showIntro = false
+    }
+
+    // MARK: - Messaging
+
     func sendMessage(text: String, shouldSendCoordinates: Bool = false) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+
+        showIntro = false
 
         let history = makeConversationHistoryDTO()
         let suggestedLocations = makeSuggestedLocationsDTO()
@@ -39,13 +58,12 @@ final class ChatViewModel: ObservableObject {
         input = ""
 
         isAwaitingResponse = true
-        
+
         var userLat: Double? = nil
         var userLon: Double? = nil
-        if shouldSendCoordinates {
-            let location = gpsStatusChecker.currentLocation
-            userLat = location?.coordinate.latitude ?? 0.0
-            userLon = location?.coordinate.longitude ?? 0.0
+        if shouldSendCoordinates, let location = gpsStatusChecker.currentLocation {
+            userLat = location.coordinate.latitude
+            userLon = location.coordinate.longitude
         }
 
         Task {
@@ -55,7 +73,8 @@ final class ChatViewModel: ObservableObject {
                     conversationHistory: history,
                     previousSuggestedLocations: makePreviousMessageSuggestedLocationsDTO(),
                     userLat: userLat,
-                    userLon: userLon
+                    userLon: userLon,
+                    language: UserDefaultsManager.getBackendLanguage()
                 )
 
                 let response = try await repository.sendChatMessage(request)
@@ -75,10 +94,21 @@ final class ChatViewModel: ObservableObject {
             isAwaitingResponse = false
         }
     }
-    
+
     // MARK: - Send User Location
-    
+
     func sendCurrentLocationAsOrigin() {
+        guard gpsStatusChecker.currentLocation != nil else {
+            let errorMessage = ChatMessage(
+                role: .assistant,
+                text: LocalizationManager.shared.localizeString(localizableString: "locationUnavailable"),
+                hasTravelIntent: false,
+                suggestedLocations: []
+            )
+            chatItems.append(.message(errorMessage))
+            return
+        }
+
         guard let lastUserMessage = chatItems.reversed().compactMap({
             if case .message(let msg) = $0, msg.role == .user { return msg.text }
             return nil
@@ -103,8 +133,9 @@ final class ChatViewModel: ObservableObject {
                         )
                     ],
                     suggestedLocations: message.suggestedLocations,
-                    userLat: location?.coordinate.latitude ?? 0.0,
-                    userLon: location?.coordinate.longitude ?? 0.0
+                    userLat: location?.coordinate.latitude,
+                    userLon: location?.coordinate.longitude,
+                    language: UserDefaultsManager.getBackendLanguage()
                 )
 
                 let response = try await repository.requestSummarization(dto)
@@ -112,7 +143,11 @@ final class ChatViewModel: ObservableObject {
                 let summary = SummarizationMessage(
                     reply: response.reply,
                     origin: response.origin,
+                    originLat: response.originLat,
+                    originLon: response.originLon,
                     destination: response.destination,
+                    destinationLat: response.destinationLat,
+                    destinationLon: response.destinationLon,
                     waypoints: response.waypoints
                         .sorted { $0.order < $1.order }
                         .map {
@@ -213,7 +248,7 @@ final class ChatViewModel: ObservableObject {
             }
         }
     }
-    
+
     private func makeSuggestedLocationsDTO() -> [SuggestedLocationDTO] {
         let relevantItems: ArraySlice<ChatItem>
 
@@ -243,7 +278,7 @@ final class ChatViewModel: ObservableObject {
 
         return locations
     }
-    
+
     private func makePreviousMessageSuggestedLocationsDTO() -> [SuggestedLocationDTO] {
         for item in chatItems.reversed() {
             if case .message(let message) = item,
@@ -255,8 +290,57 @@ final class ChatViewModel: ObservableObject {
 
         return []
     }
-    
+
     func startRouteFromSummary(_ summary: SummarizationMessage) {
+        var fullWaypoints: [SuggestedRouteWaypoint] = []
+
+        if let lat = summary.originLat, let lon = summary.originLon {
+            fullWaypoints.append(
+                SuggestedRouteWaypoint(
+                    name: summary.origin,
+                    lat: lat,
+                    lon: lon,
+                    order: 0
+                )
+            )
+        }
+
+        fullWaypoints.append(contentsOf:
+            summary.waypoints
+                .sorted { $0.order < $1.order }
+                .enumerated()
+                .map { index, wp in
+                    SuggestedRouteWaypoint(
+                        name: wp.name,
+                        lat: wp.lat,
+                        lon: wp.lon,
+                        order: index + 1
+                    )
+                }
+        )
+
+        if let lat = summary.destinationLat, let lon = summary.destinationLon {
+            fullWaypoints.append(
+                SuggestedRouteWaypoint(
+                    name: summary.destination,
+                    lat: lat,
+                    lon: lon,
+                    order: fullWaypoints.count
+                )
+            )
+        }
+
+        guard fullWaypoints.count >= 2 else {
+            let errorMessage = ChatMessage(
+                role: .assistant,
+                text: LocalizationManager.shared.localizeString(localizableString: "routeRequiresTwoWaypoints"),
+                hasTravelIntent: false,
+                suggestedLocations: []
+            )
+            chatItems.append(.message(errorMessage))
+            return
+        }
+
         let payload = SuggestedRouteChatPayload(
             routeId: UUID().uuidString,
             type: "ai_generated",
@@ -265,11 +349,11 @@ final class ChatViewModel: ObservableObject {
             duration: "",
             highlights: "",
             imageUrl: nil,
-            waypoints: summary.waypoints
+            waypoints: fullWaypoints
         )
         routeToStart = payload.toMeetSerbiaRoute()
     }
-    
+
     func resetConversation() {
         chatItems.removeAll()
         input = ""
@@ -277,5 +361,7 @@ final class ChatViewModel: ObservableObject {
         isGeneratingRoute = false
         activeSummary = nil
         routeToStart = nil
+        showIntro = true
+        shouldOpenMapPicker = false
     }
 }

@@ -59,6 +59,5 @@
 "wrong_format" = "Wrong email format";
 "weak_password" = "Password is weak. Enter longer password.";
 "reg_success" = "Registration successfull.";
-"NSLocationWhenInUseUsageDescription" = "Potrebno je da odobrite pristup lokaciji da biste mogli da koristite mapu";
-"NSCameraUsageDescription" = "Potreban nam je pristup vašoj kameri da biste mogli da izaberete slike iz svog telefona";
-"NSPhotoLibraryUsageDescription" = "potreban nam je pristup vašoj galereiji da biste mogli da izaberete slike iz svog telefona";
+"NSLocationWhenInUseUsageDescription" = "Meet Serbia koristi vašu lokaciju da centrira mapu na mestu gde se nalazite, prikaže lokalitete u vašoj blizini i vodi vas navigacijom dok pratite rutu, na primer od vaše trenutne pozicije do sledeće stanice na putovanju.";
+"NSPhotoLibraryUsageDescription" = "Meet Serbia koristi pristup vašim fotografijama da biste mogli da izaberete sliku za svoj profil i dodate fotografije uspomenama sa putovanja, na primer da sliku koju ste napravili na nekom lokalitetu dodate toj uspomeni.";

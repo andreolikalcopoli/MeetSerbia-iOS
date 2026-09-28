@@ -51,10 +51,13 @@ extension MeetSerbiaRoute {
     }
     
     func toSavedRoute() -> SavedRoute {
-        SavedRoute(
-            id: id,
+        let savedRoute = SavedRoute(
+            id: UUID().uuidString,
+            predefinedId: id,
             name: title,
             routePoints: waypoints
         )
+        
+        return savedRoute
     }
 }

@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import SCLAlertView
 
 class TabBarMainController: UITabBarController, UITabBarControllerDelegate {
     
@@ -161,7 +160,7 @@ class TabBarMainController: UITabBarController, UITabBarControllerDelegate {
         shouldSelect viewController: UIViewController
     ) -> Bool {
         if viewController == viewControllers?.last && !isLoggedIn {
-            showLoginAlert()
+            AuthPromptPresenter.showLoginRequired()
             return false
         }
         
@@ -181,43 +180,6 @@ class TabBarMainController: UITabBarController, UITabBarControllerDelegate {
     
     private var isLoggedIn: Bool {
         Constants().userDefLoginKey == true
-    }
-    
-    private func showLoginAlert() {
-        let appearance = SCLAlertView.SCLAppearance(
-            kTitleFont: UIFont(name: "HelveticaNeue", size: 20)!,
-            kTextFont: UIFont(name: "HelveticaNeue", size: 14)!,
-            kButtonFont: UIFont(name: "HelveticaNeue-Bold", size: 14)!,
-            showCloseButton: false,
-            showCircularIcon: false,
-            shouldAutoDismiss: true,
-            circleBackgroundColor: Constants.defaultColor
-        )
-        
-        let alertView = SCLAlertView(appearance: appearance)
-        
-        alertView.addButton(
-            LocalizationManager.shared.localizeString(localizableString: "new_user"),
-            backgroundColor: Constants.greenColor
-        ) { [weak self] in
-            self?.navigateToAuth(isRegistration: true)
-        }
-        
-        alertView.addButton(
-            LocalizationManager.shared.localizeString(localizableString: "used_app"),
-            backgroundColor: Constants.defaultColor
-        ) { [weak self] in
-            self?.navigateToAuth(isRegistration: false)
-        }
-        
-        alertView.showInfo(
-            LocalizationManager.shared.localizeString(localizableString: "option_unavailable"),
-            subTitle: LocalizationManager.shared.localizeString(localizableString: "to_countinue")
-        )
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-            alertView.hideView()
-        }
     }
     
     private func navigateToAuth(isRegistration: Bool) {

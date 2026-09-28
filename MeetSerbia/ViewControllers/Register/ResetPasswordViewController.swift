@@ -22,7 +22,7 @@ class ResetPasswordViewController:UIViewController{
         initSetup()
     }
     private func initSetup(){
-        
+
         if Constants().userDefLangugaeKey == "sr-Latn"{
             descriptionLabel.text = Constants().descriptionPassResetArray[1]
             resetButton.setCustomFont(title: Constants().changePassArray[1], for: .normal)
@@ -91,10 +91,6 @@ class ResetPasswordViewController:UIViewController{
             alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
             present(alert, animated: true, completion: nil)
         }
-    
-    @IBAction func backButton(_ sender: Any) {
-        self.dismiss(animated: true)
-    }
     
     func checkIfUserExistsAndSendResetEmail(email: String) {
         let auth = Auth.auth()

@@ -98,7 +98,7 @@
                             <containerView opaque="NO" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fh7-J3-YGg">
                                 <rect key="frame" x="20" y="79" width="353" height="574"/>
                                 <connections>
-                                    <segue destination="2yL-0O-hmP" kind="embed" id="eUe-Ew-bua"/>
+                                    <segue destination="yqx-bN-Ff8" kind="embed" id="eUe-Ew-bua"/>
                                 </connections>
                             </containerView>
                             <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hLD-Cw-7k7">
@@ -1966,18 +1966,6 @@
                                     <action selector="resetButtonTapped:" destination="0Mg-8H-Hxu" eventType="touchUpInside" id="Ptd-ii-gj6"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7th-po-Rgt">
-                                <rect key="frame" x="20" y="80" width="50" height="50"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="50" id="Ocd-wH-nCc"/>
-                                    <constraint firstAttribute="width" constant="50" id="P8K-9p-6hR"/>
-                                </constraints>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" image="chevron.left" catalog="system"/>
-                                <connections>
-                                    <action selector="backButton:" destination="0Mg-8H-Hxu" eventType="touchUpInside" id="kfo-iu-09H"/>
-                                </connections>
-                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="hHv-Bc-6Ut"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -1988,11 +1976,9 @@
                             <constraint firstItem="hHv-Bc-6Ut" firstAttribute="bottom" secondItem="RZu-km-hMS" secondAttribute="bottom" constant="20" id="NOq-yt-VcK"/>
                             <constraint firstItem="ek9-dq-4if" firstAttribute="top" secondItem="odZ-4q-tCf" secondAttribute="bottom" constant="20" id="PG5-CC-VDd"/>
                             <constraint firstItem="hHv-Bc-6Ut" firstAttribute="trailing" secondItem="ek9-dq-4if" secondAttribute="trailing" constant="20" id="SH7-QP-gya"/>
-                            <constraint firstItem="7th-po-Rgt" firstAttribute="top" secondItem="hHv-Bc-6Ut" secondAttribute="top" constant="10" id="TRG-nS-Enb"/>
                             <constraint firstItem="odZ-4q-tCf" firstAttribute="leading" secondItem="hHv-Bc-6Ut" secondAttribute="leading" constant="20" id="Y6c-jT-QQy"/>
                             <constraint firstItem="hHv-Bc-6Ut" firstAttribute="trailing" secondItem="odZ-4q-tCf" secondAttribute="trailing" constant="20" id="caB-pL-JrP"/>
                             <constraint firstItem="ek9-dq-4if" firstAttribute="leading" secondItem="hHv-Bc-6Ut" secondAttribute="leading" constant="20" id="gqU-PO-bse"/>
-                            <constraint firstItem="7th-po-Rgt" firstAttribute="leading" secondItem="hHv-Bc-6Ut" secondAttribute="leading" constant="20" id="n1a-BI-sCf"/>
                             <constraint firstItem="hHv-Bc-6Ut" firstAttribute="trailing" secondItem="KbD-5R-Jw1" secondAttribute="trailing" constant="20" id="pgp-R6-EoW"/>
                             <constraint firstItem="KbD-5R-Jw1" firstAttribute="top" secondItem="ek9-dq-4if" secondAttribute="bottom" constant="20" id="rkB-jN-P11"/>
                             <constraint firstItem="KbD-5R-Jw1" firstAttribute="leading" secondItem="hHv-Bc-6Ut" secondAttribute="leading" constant="20" id="upi-Nz-xpm"/>
@@ -2208,50 +2194,6 @@
             <point key="canvasLocation" x="-1831" y="965"/>
         </scene>
         <!--Slide4 View Controller-->
-        <scene sceneID="pgQ-gx-iLG">
-            <objects>
-                <viewController storyboardIdentifier="slide4" id="crT-aY-i33" customClass="Slide4ViewController" customModule="mts_Meet_Serbia" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="FtN-Rn-a4i">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="82A-cK-gbJ">
-                                <rect key="frame" x="10" y="179" width="373" height="663"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <string key="text">Оснивач је Мисије, сада Задужбине Манастира Хиландара у Београду, којом је руководио три године. Такође је оснивач Издавачке куће „Принцип Прес“ и престижног магазина Србија – Национална ревија. Приређивач је капиталних монографија на више светских језика: Туристичка библија Србије, Србија – од злата јабука, Бој изнад векова – стогодишњица Кумановске битке, Србија – друмовима, пругама, рекама и др. Руководилац је више пројеката из области културе, међу којима су значајнији „Србија на међународним сајмовима књига – Лајпциг, Пекинг, Москва, Франкфурт 2019“ као и подухват дигитализације културног наслеђа и савременог стваралаштва „Србија национална ревија — пут у дигитализовани свет културне баштине Србије“.
-</string>
-                                <color key="textColor" systemColor="labelColor"/>
-                                <fontDescription key="fontDescription" name="D-DIN" family="D-DIN" pointSize="16"/>
-                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                            </textView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="O НАМА" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qRa-Jd-0jM">
-                                <rect key="frame" x="20" y="138" width="353" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="f84-ag-iZ1"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="qRa-Jd-0jM" firstAttribute="top" secondItem="f84-ag-iZ1" secondAttribute="top" constant="20" id="0DC-wv-WuK"/>
-                            <constraint firstItem="82A-cK-gbJ" firstAttribute="top" secondItem="qRa-Jd-0jM" secondAttribute="bottom" constant="20" id="Aq6-e0-waR"/>
-                            <constraint firstAttribute="bottom" secondItem="82A-cK-gbJ" secondAttribute="bottom" constant="10" id="HgG-IQ-sH8"/>
-                            <constraint firstItem="82A-cK-gbJ" firstAttribute="leading" secondItem="f84-ag-iZ1" secondAttribute="leading" constant="10" id="JFd-G1-GgC"/>
-                            <constraint firstItem="f84-ag-iZ1" firstAttribute="trailing" secondItem="82A-cK-gbJ" secondAttribute="trailing" constant="10" id="Rhv-8G-fQr"/>
-                            <constraint firstItem="qRa-Jd-0jM" firstAttribute="leading" secondItem="f84-ag-iZ1" secondAttribute="leading" constant="20" id="T75-ES-poF"/>
-                            <constraint firstItem="f84-ag-iZ1" firstAttribute="trailing" secondItem="qRa-Jd-0jM" secondAttribute="trailing" constant="20" id="ioJ-Qp-SMS"/>
-                        </constraints>
-                    </view>
-                    <connections>
-                        <outlet property="aboutLabel" destination="qRa-Jd-0jM" id="fK3-FQ-gOA"/>
-                        <outlet property="tvDesc" destination="82A-cK-gbJ" id="oio-RY-IAj"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="wBo-6W-aQy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="726" y="-634"/>
-        </scene>
         <!--Reg Video View Controller-->
         <scene sceneID="a1w-ZJ-RPE">
             <objects>
@@ -2268,51 +2210,6 @@
             <point key="canvasLocation" x="1692" y="-635"/>
         </scene>
         <!--Slide3 View Controller-->
-        <scene sceneID="YL9-Qu-Opw">
-            <objects>
-                <viewController storyboardIdentifier="slide3" id="V5p-XQ-nV2" customClass="Slide3ViewController" customModule="mts_Meet_Serbia" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="gdQ-2l-OOn">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="NTC-Z3-QDv">
-                                <rect key="frame" x="20" y="0.0" width="353" height="852"/>
-                                <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="triglav_sponsor" translatesAutoresizingMaskIntoConstraints="NO" id="30S-qO-iC1">
-                                        <rect key="frame" x="0.0" y="0.0" width="353" height="213"/>
-                                    </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="nr_tara" translatesAutoresizingMaskIntoConstraints="NO" id="q1G-EA-X72">
-                                        <rect key="frame" x="0.0" y="213" width="353" height="213"/>
-                                    </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Merkur" translatesAutoresizingMaskIntoConstraints="NO" id="XHB-mu-5GG">
-                                        <rect key="frame" x="0.0" y="426" width="353" height="213"/>
-                                    </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mondo_sponsor" translatesAutoresizingMaskIntoConstraints="NO" id="fhB-Nr-tqd">
-                                        <rect key="frame" x="0.0" y="639" width="353" height="213"/>
-                                    </imageView>
-                                </subviews>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="3Ul-Vi-inL"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="NTC-Z3-QDv" firstAttribute="trailing" secondItem="3Ul-Vi-inL" secondAttribute="trailing" constant="-20" id="0U2-BT-PZB"/>
-                            <constraint firstItem="NTC-Z3-QDv" firstAttribute="leading" secondItem="3Ul-Vi-inL" secondAttribute="leading" constant="20" id="5rj-e7-gCK"/>
-                            <constraint firstItem="NTC-Z3-QDv" firstAttribute="top" secondItem="gdQ-2l-OOn" secondAttribute="top" id="SiZ-De-mOA"/>
-                            <constraint firstAttribute="bottom" secondItem="NTC-Z3-QDv" secondAttribute="bottom" id="bsX-fF-KGM"/>
-                        </constraints>
-                    </view>
-                    <connections>
-                        <outlet property="merukImg" destination="XHB-mu-5GG" id="0hb-0C-CRC"/>
-                        <outlet property="mondoImg" destination="fhB-Nr-tqd" id="Djf-lS-f2F"/>
-                        <outlet property="puteviImg" destination="q1G-EA-X72" id="A1A-VI-53p"/>
-                        <outlet property="triglavImg" destination="30S-qO-iC1" id="vSs-8R-6VR"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Lje-TQ-Yor" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-66" y="-626"/>
-        </scene>
         <!--Slide2 View Controller-->
         <scene sceneID="v5j-bs-WVg">
             <objects>
@@ -2351,20 +2248,6 @@
             <point key="canvasLocation" x="-882" y="-625"/>
         </scene>
         <!--Root View Controller-->
-        <scene sceneID="3Og-c7-Gtd">
-            <objects>
-                <viewController id="2yL-0O-hmP" customClass="RootViewController" customModule="mts_Meet_Serbia" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="CTi-7u-74k">
-                        <rect key="frame" x="0.0" y="0.0" width="353" height="574"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="Hbc-Jo-c8F"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="075-KB-hT2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-3037" y="-630"/>
-        </scene>
         <!--Navigation Controller-->
         <scene sceneID="P9j-c5-ZJm">
             <objects>

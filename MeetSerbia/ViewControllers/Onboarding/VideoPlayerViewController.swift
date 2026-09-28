@@ -17,13 +17,30 @@ class VideoPlayerViewController: UIViewController {
     
     var imageViews: [UIImageView] = []
     var cancelButton: UIButton!
-    
+
+    /// Set back to `true` to bring the sponsor screen back. When false this
+    /// controller passes straight through to the tab bar; `displayInitialImages()`
+    /// is left intact below.
+    private let showsSponsorScreen = false
+
+    private var didAdvance = false
+
     override func viewDidLoad() {
         super.viewDidLoad()
-    
+
 //        setupVideoPlayer()
 //        setupCancelButton()
-        displayInitialImages()
+        if showsSponsorScreen {
+            displayInitialImages()
+        }
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+
+        guard !showsSponsorScreen, !didAdvance else { return }
+        didAdvance = true
+        performSegue(withIdentifier: "videoPlayed", sender: nil)
     }
     
     func setupVideoPlayer() {

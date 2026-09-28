@@ -34,14 +34,40 @@ enum ChatMessageContent: Equatable {
 }
 
 struct SummarizationMessage: Identifiable, Equatable {
-    let id = UUID()
+    let id: String
     let reply: String
     var origin: String
+    let originLat: Double?
+    let originLon: Double?
     var destination: String
+    let destinationLat: Double?
+    let destinationLon: Double?
     let waypoints: [SuggestedRouteWaypoint]
 
-    var isMissingOrigin: Bool { origin.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-    var isMissingDestination: Bool { destination.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    init(
+        id: String = UUID().uuidString,
+        reply: String,
+        origin: String,
+        originLat: Double? = nil,
+        originLon: Double? = nil,
+        destination: String,
+        destinationLat: Double? = nil,
+        destinationLon: Double? = nil,
+        waypoints: [SuggestedRouteWaypoint]
+    ) {
+        self.id = id
+        self.reply = reply
+        self.origin = origin
+        self.originLat = originLat
+        self.originLon = originLon
+        self.destination = destination
+        self.destinationLat = destinationLat
+        self.destinationLon = destinationLon
+        self.waypoints = waypoints
+    }
+
+    var isMissingOrigin: Bool { origin.isEmpty }
+    var isMissingDestination: Bool { destination.isEmpty }
     var isComplete: Bool { !isMissingOrigin && !isMissingDestination }
 }
 
@@ -107,7 +133,7 @@ enum ChatItem: Identifiable, Equatable {
             return message.id.uuidString
 //        case .suggestedRoute(let route):
 //            return route.id.uuidString
-        case .summarization(let summary): return summary.id.uuidString
+        case .summarization(let summary): return summary.id
         }
     }
 }

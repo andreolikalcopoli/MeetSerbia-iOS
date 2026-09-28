@@ -5,6 +5,5 @@
   Created by Nemanja Ducic on 21.10.24..
   
 */
-NSLocationWhenInUseUsageDescription = "You need to grant location access to use the map";
-"NSCameraUsageDescription" = "we need access to your camera to be able to select images from your phone";
-"NSPhotoLibraryUsageDescription" = "we need access to your gallery to be able to select images from your phone";
+"NSLocationWhenInUseUsageDescription" = "Meet Serbia uses your location to centre the map on where you are, to show localities near you, and to provide turn-by-turn directions while you follow a route, for example guiding you from your current position to the next stop on your trip.";
+"NSPhotoLibraryUsageDescription" = "Meet Serbia uses your photo library so you can choose an image to set as your profile picture and attach photos to the travel memories you save, for example adding a photo you took at a monastery to that memory.";

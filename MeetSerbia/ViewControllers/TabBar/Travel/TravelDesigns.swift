@@ -69,10 +69,15 @@ class TravelDesigns {
         var configurationFilled = UIButton.Configuration.filled()
         configurationFilled.imagePlacement = .top
         configurationFilled.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)
-        configurationFilled.baseBackgroundColor  = Constants.defaultColor
-        
+        configurationFilled.baseBackgroundColor  = Constants.brandBlue
+
+        // These two carry their configuration from the storyboard, so only the
+        // background colour is overridden rather than the whole configuration.
+        drawRouteButton.configuration?.baseBackgroundColor = Constants.brandBlue
+        saveRoutesButton.configuration?.baseBackgroundColor = Constants.brandBlue
+
         startNavButton.configuration = configurationFilled
-        
+
         
         saveRoutesButton.setImage(scaledImageSaveRoute, for: .normal)
         saveRoutesButton.setTitleColor(.white, for: .normal)
