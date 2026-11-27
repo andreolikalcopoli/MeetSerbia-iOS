@@ -186,7 +186,7 @@ class LocalizationManager {
         
         // Chat intro
         "chatIntroTitle": "Hello! In order to provide the best service, please let me know how would you like to start?",
-        "chatIntroMapTitle": "I know exactly what I want",
+        "chatIntroMapTitle": "I want the map",
         "chatIntroMapDesc": "If you already know where you are going, the fastest way is to pick the points directly on the map and start right away.",
         "chatIntroAiTitle": "Give me suggestions",
         "chatIntroAiDesc": "Tell me what kind of day you are planning and I will suggest locations and build a route from them.",
@@ -377,7 +377,7 @@ class LocalizationManager {
         
         // Chat intro
         "chatIntroTitle": "Zdravo! Da bih pružio što bolju uslugu, molim Vas da odaberete kako želite da počnemo.",
-        "chatIntroMapTitle": "Znam tačno šta želim",
+        "chatIntroMapTitle": "Hoću mapu",
         "chatIntroMapDesc": "Ako već znaš gde ideš, najbrže je da tačke izabereš direktno na mapi i odmah kreneš.",
         "chatIntroAiTitle": "Hoću predloge",
         "chatIntroAiDesc": "Opiši mi kakav dan planiraš, a ja ću predložiti lokacije i od njih složiti rutu.",
@@ -567,7 +567,7 @@ class LocalizationManager {
         
         // Chat intro
         "chatIntroTitle": "Здраво! Да бих пружио што бољу услугу, молим Вас да одаберете како желите да почнемо.",
-        "chatIntroMapTitle": "Знам тачно шта желим",
+        "chatIntroMapTitle": "Хоћу мапу",
         "chatIntroMapDesc": "Ако већ знаш где идеш, најбрже је да тачке изабереш директно на мапи и одмах кренеш.",
         "chatIntroAiTitle": "Хоћу предлоге",
         "chatIntroAiDesc": "Опиши ми какав дан планираш, а ја ћу предложити локације и од њих сложити руту.",
